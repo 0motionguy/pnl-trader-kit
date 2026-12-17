@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "meme.pnl/pnl-trader-kit",
+  "title": "PNL trader kit",
+  "description": "Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps.",
+  "version": "2.0.0",
+  "websiteUrl": "https://pnl.social/agents",
+  "icons": [
+    {
+      "src": "https://pnl.social/favicon.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pnl.meme/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Without it the server answers the free public reads. Send Bearer and your PNL key for your plan's tools and limits; a free key covers 500 calls a day.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "Bearer <your PNL key>"
+        }
+      ]
+    }
+  ]
+}

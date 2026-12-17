@@ -1,0 +1,17 @@
+{
+  "name": "pnl-trader-kit",
+  "owner": {
+    "name": "PNL",
+    "url": "https://pnl.social"
+  },
+  "description": "PNL's plugins: named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps, through PNL's read-only MCP server.",
+  "plugins": [
+    {
+      "name": "pnl",
+      "source": "./plugins/pnl",
+      "description": "18 read-only tools and a skill for questions about traders, tokens, calls, wallets and Hyperliquid perps.",
+      "category": "finance",
+      "tags": ["crypto", "trading", "solana", "memecoins", "hyperliquid", "perps", "traders", "leaderboard", "mcp"]
+    }
+  ]
+}

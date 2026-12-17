@@ -1,0 +1,26 @@
+{
+  "name": "pnl",
+  "displayName": "PNL",
+  "version": "1.0.0",
+  "description": "Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps. Connects PNL's read-only MCP server (18 tools) and adds a skill that picks the right tool for questions about traders, tokens, calls, wallets and perps. No key needed for the public tier.",
+  "author": {
+    "name": "PNL",
+    "url": "https://pnl.social"
+  },
+  "homepage": "https://pnl.social/agents",
+  "repository": "https://github.com/0motionguy/pnl-trader-kit",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://pnl.meme/privacy",
+  "keywords": [
+    "crypto",
+    "trading",
+    "solana",
+    "memecoins",
+    "hyperliquid",
+    "perps",
+    "traders",
+    "leaderboard",
+    "kol-calls",
+    "mcp"
+  ]
+}
