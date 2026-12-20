@@ -12,9 +12,9 @@ PNL shows the trader. This skill says which PNL tool answers which question and 
 
 ## The server
 
-The tools come from PNL's remote MCP server, `https://pnl.meme/v1/mcp` (Streamable HTTP, 18 read-only tools).
-No key and no sign-in are needed. A call returns up to 20 rows. Every tool only reads; none of them trades, moves
-money or changes anything. Use only the arguments listed below: other arguments some tools accept are not open here.
+Use only the 18 public data tools and arguments listed below on `https://pnl.meme/v1/mcp` (Streamable HTTP).
+They work without a key and return up to 20 rows per public call. The server also offers trading and plan
+tools. Keep this skill read-only. Do not initiate trades, approvals, payments or purchases.
 
 ## Which tool answers what
 

@@ -1,11 +1,9 @@
 # PNL trader kit
 
-Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps, for AI agents.
-Other tools show the asset; PNL shows the trader.
+Ask who led Hyperliquid perps over the last seven days, compare two traders or see who called a Solana memecoin.
+The kit covers 18 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
 
-This repo connects your agent to PNL's remote MCP server at `https://pnl.meme/v1/mcp`: 18 read-only tools, no key
-needed for the public tier. It holds the plugin for Claude Code, the extension for Gemini CLI, the registry entry,
-the OpenAPI file and two runnable examples. The server itself is hosted by PNL; its source is not in this repo.
+[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
 ## Connect
 
@@ -33,11 +31,10 @@ gemini extensions install https://github.com/0motionguy/pnl-trader-kit
 ```toml
 [mcp_servers.pnl]
 url = "https://pnl.meme/v1/mcp"
-bearer_token_env_var = "PNL_KEY"
 ```
 
-Step-by-step setup for each client, including ChatGPT, the Claude app, Grok, Hermes Agent and OpenClaw:
-https://pnl.social/integrations.
+For keyed use in Codex, add `bearer_token_env_var = "PNL_KEY"` to the same section after setting the environment
+variable. See [setup guides for other clients](https://pnl.social/integrations).
 
 ## Try it without an agent
 
@@ -57,9 +54,10 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pulse","arguments":{}}}'
 ```
 
-## The 18 tools
+## 18 public data tools
 
-Every tool is read-only. A PNL key reads data and can never move money.
+The tools below only read data. The same server also exposes trading and plan tools. Check `tools/list` for
+your connection and allow only the reads you need. A data key cannot sign a wallet transaction.
 
 | Tool | What it answers |
 | --- | --- |
@@ -82,23 +80,23 @@ Every tool is read-only. A PNL key reads data and can never move money.
 | `get_wallet_trades` | One Solana wallet's trade history read off the chain: every buy and sell with size and clock. |
 | `get_x_mentions` | X posts PNL has read, by handle or ticker: the handle, the reading and the post URL, never the post text. |
 
-The same reads are available over REST: see [`openapi.json`](openapi.json) (OpenAPI 3.1, served live at
-https://pnl.meme/v1/tools/openapi).
+Use the [live REST specification](https://pnl.meme/v1/tools/openapi) for current inputs and access requirements.
 
 ## Keys and limits
 
 | | Limit | How |
 | --- | --- | --- |
 | No key | Public tier: 30 requests a minute, up to 20 rows a call | Nothing to do |
-| Free key | 500 calls a day, 30 a minute, no payment card | Mint one at https://pnl.meme/api |
-| Paid plans | From $49 for 30 days, paid in USDC from your own wallet | https://pnl.social/#pricing |
+| Free key | 500 calls a day, 30 a minute | [Get a free key](https://pnl.social/dashboard) |
+| Pay per read | 0.01 USDC per successful x402 request on Base or Solana | [Preview the price](https://pnl.social/api#pay-per-call) |
+| Starter and Star packs | 30 days of access with higher limits | [Compare packs](https://pnl.meme/data) · [Check the current offer](https://pnl.meme/v1/tools/get_offer) |
 
-A key starts with `pnl_` and travels as the header `Authorization: Bearer <your key>`. For Claude Code and the
-examples, set it in your shell before you start:
+For a one-off API request, [open a Hyperliquid quote](https://pnl.social/x402/v1/hyperliquid/top-traders).
+An unsigned request returns HTTP 402 with payment terms and costs nothing. Review the quote before paying.
+Keep the original URL and query parameters when retrying. [Download the unsigned Postman examples](https://pnl.social/pnl-market-data.postman_collection.json).
 
-```sh
-export PNL_KEY="paste your key here"
-```
+The examples read an optional `PNL_KEY` environment variable. In the Claude Code plugin, use the optional
+PNL key setting. Keep keys out of prompts, screenshots and source control.
 
 If you write your own client in Python with `urllib`, set a `user-agent` header: the default one is refused with 403.
 `requests`, `httpx` and the MCP SDKs work as they are.
@@ -111,7 +109,7 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 | `plugins/pnl/` | The `pnl` plugin: the server (`.mcp.json`) and the `pnl-trader-data` skill, which tells the agent which tool answers which question |
 | `gemini-extension.json` | The Gemini CLI extension |
 | `server.json` | The MCP Registry entry `meme.pnl/pnl-trader-kit` |
-| `openapi.json` | A copy of the REST twin's OpenAPI file |
+| `openapi.json` | A snapshot of the REST specification |
 | `examples/` | `leaderboard.py` and `pulse.ts` |
 
 ## Links

@@ -1,7 +1,6 @@
 # PNL
 
-Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps, inside Claude.
-Other tools show the asset; PNL shows the trader.
+Ask Claude who led Hyperliquid perps this week, compare traders or find the first recorded calls on a Solana token.
 
 ## What it adds
 
@@ -24,9 +23,10 @@ In Claude Code:
 Ask in plain words: "who are the best perps traders this week?", "who called $BONK?", "compare these two traders",
 "what is trending on Solana right now?". Nothing to set up: leave the optional PNL key field empty.
 
-## The 18 tools
+## 18 public data tools
 
-Every tool only reads (`readOnlyHint: true`, `destructiveHint: false`) and answers without a key or sign-in.
+These 18 reads work without a key. The connected server also offers trading and plan tools.
+For research, allow only the data tools below. A PNL key cannot sign a wallet transaction.
 
 | Tool | What it answers | Main arguments |
 | --- | --- | --- |
@@ -52,6 +52,6 @@ Every tool only reads (`readOnlyHint: true`, `destructiveHint: false`) and answe
 ## Data
 
 The plugin sends the tool arguments you ask about (a handle, a ticker, a Solana mint, a wallet address, a window)
-to pnl.meme, and a PNL key in the `Authorization` header only if you enter one. It stores nothing itself and never
-moves money: every tool is read-only. Privacy policy: https://pnl.meme/privacy. Terms: https://pnl.meme/terms.
+to pnl.meme and includes a PNL key in the `Authorization` header if you enter one.
+See [the API reference](https://pnl.social/docs#mcp), [privacy policy](https://pnl.meme/privacy) and [terms](https://pnl.meme/terms).
 Contact: hello@pnl.social.

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pnl",
   "version": "1.1.0",
-  "description": "Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps, through PNL's read-only MCP server (18 tools) and a skill that picks the right tool. No sign-in needed.",
+  "description": "Compare Solana and Hyperliquid traders, calls and records. Connect to PNL's MCP server with a research skill covering 18 public data tools. No key needed for these reads.",
   "author": {
     "name": "PNL",
     "email": "hello@pnl.social",
