@@ -3,7 +3,7 @@
 A Hyperliquid trader API and MCP server: ask who led Hyperliquid perps over the last seven days, what they hold now, compare two traders or see who called a Solana memecoin.
 The kit covers 20 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
 
-[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
+[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call) · [KOL calls API guide](kol-calls-api.md)
 
 ## Connect
 
