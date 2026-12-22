@@ -3,7 +3,9 @@
 A Hyperliquid trader API and MCP server: ask who led Hyperliquid perps over the last seven days, what they hold now, compare two traders or see who called a Solana memecoin.
 The kit covers 20 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
 
-[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call) · [KOL calls API guide](kol-calls-api.md)
+[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
+
+**Guides:** [Hyperliquid MCP server: positions and leaderboards](hyperliquid-mcp-server.md) · [Let ChatGPT or Claude see what top traders buy](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [KOL calls API](kol-calls-api.md)
 
 ## Connect
 
@@ -67,7 +69,7 @@ your connection and allow only the reads you need. A data key cannot sign a wall
 | `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
 | `copy_feed` | A leader's newest fills from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. |
-| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans, callers) and window (24h, 7d, 30d). |
+| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). |
 | `get_token` | A token's cap, liquidity, calls, caller records, security, risks and mindshare, by Solana mint, EVM address or ticker. |
 | `get_token_history` | Every call recorded on one token in a window, with the market readings beside them. |
 | `get_coin` | Up to 25 Solana mints: price, 5m to 24h windows, flow and holders. |
