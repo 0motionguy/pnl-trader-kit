@@ -1,7 +1,9 @@
 # PNL trader kit: Hyperliquid trader API and crypto KOL calls for AI agents
 
-A Hyperliquid trader API and MCP server: ask who led Hyperliquid perps over the last seven days, what they hold now, compare two traders or see who called a Solana memecoin.
+A Hyperliquid trader API and MCP server: ask who is long Bitcoin right now and who is short, see the top traders of the week, compare two of them or find out who called a Solana memecoin.
 The kit covers 20 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
+
+![Claude is asked "Who is long Bitcoin, and who is short?" PNL answers with six named Hyperliquid traders and the size of each open position, read on 22 December 2026](assets/pictures/pnl-ask.jpg)
 
 [See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
