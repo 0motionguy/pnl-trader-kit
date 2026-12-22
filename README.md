@@ -1,7 +1,7 @@
-# PNL trader kit
+# PNL trader kit: Hyperliquid trader API and crypto KOL calls for AI agents
 
-Ask who led Hyperliquid perps over the last seven days, compare two traders or see who called a Solana memecoin.
-The kit covers 18 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
+A Hyperliquid trader API and MCP server: ask who led Hyperliquid perps over the last seven days, what they hold now, compare two traders or see who called a Solana memecoin.
+The kit covers 20 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
 
 [See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
@@ -54,7 +54,7 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pulse","arguments":{}}}'
 ```
 
-## 18 public data tools
+## 20 public data tools
 
 The tools below only read data. The same server also exposes trading and plan tools. Check `tools/list` for
 your connection and allow only the reads you need. A data key cannot sign a wallet transaction.
@@ -63,8 +63,10 @@ your connection and allow only the reads you need. A data key cannot sign a wall
 | --- | --- |
 | `get_started` | Who you are to the server, how a key is minted or bought, the plans. Free. |
 | `get_usage` | Your plan and today's allowance. Free. |
+| `get_offer` | The data access this key can add, what each option opens and costs, and how to pay in USDC from your own wallet. Free. |
 | `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
+| `copy_feed` | A leader's newest fills from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. |
 | `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans, callers) and window (24h, 7d, 30d). |
 | `get_token` | A token's cap, liquidity, calls, caller records, security, risks and mindshare, by Solana mint, EVM address or ticker. |
 | `get_token_history` | Every call recorded on one token in a window, with the market readings beside them. |
