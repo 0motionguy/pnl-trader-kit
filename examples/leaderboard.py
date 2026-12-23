@@ -7,9 +7,12 @@ With a key (it starts with pnl_), set PNL_KEY in your shell for your plan's limi
 """
 import json
 import os
+import sys
 import urllib.request
 
 MCP_URL = "https://pnl.meme/v1/mcp"
+
+sys.stdout.reconfigure(encoding="utf-8")  # some names are Chinese; a Windows pipe would stop at them
 
 
 def call_tool(name: str, arguments: dict) -> dict:

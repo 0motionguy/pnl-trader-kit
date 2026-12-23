@@ -1,6 +1,6 @@
 # Who is long and who is short Bitcoin on Hyperliquid right now?
 
-Ask PNL's `get_leaderboard` tool for the board `perps` with `market: "BTC"`. It names the Hyperliquid traders who hold Bitcoin, with each one's side and size, and adds up both sides in dollars. No key is needed. On 23 December 2026 at 16:17 UTC the largest short it named was FasanaraCapital ($82.7M), the largest long UnRektCapital ($10.3M).
+Ask PNL's `get_leaderboard` tool for the board `perps` with `market: "BTC"`. It names the Hyperliquid traders who hold Bitcoin, with each one's side and size, and adds up both sides in dollars. No key is needed. On 23 December 2026 at 16:17 UTC the largest short in the answer was $82.7M, the largest long $10.3M.
 
 ## The call
 
@@ -24,38 +24,46 @@ import sys
 
 from leaderboard import call_tool
 
+STATED = {"venue_profile", "app_profile", "web3"}  # the trader's own profile or record; every other name gets a *
 market, rows, offset = sys.argv[1] if len(sys.argv) > 1 else "BTC", {}, 0
 while offset is not None:  # rows come in profit order, 20 a page: read them all before you sort by size
     page = call_tool("get_leaderboard", {"board": "perps", "market": market, "limit": 20, "offset": offset})
     rows.update({row["id"]: row for row in page["rows"]})
     offset = page.get("next_offset")
-print(f"{market}, read at {page['read_at']}")
+print(f"{market}, read at {page['read_at']}. * = the name is not from the trader")
 for side in ("long", "short"):
-    held = [(row["market_position"]["notional_usd"] or 0, row["handle"]) for row in rows.values() if row["market_position"]["side"] == side]
+    held = [(row["market_position"]["notional_usd"] or 0, row["handle"] + ("" if row.get("x_source") in STATED else "*"))
+            for row in rows.values() if row["market_position"]["side"] == side]
     print(f"{side:<5}", ", ".join(f"{name} ${usd:,.0f}" for usd, name in sorted(held, reverse=True)[:3]) or "nobody PNL can name")
 ```
 
-`python examples/long_short.py` printed this on 23 December 2026:
-
-```
-BTC, read at 2026-12-23T16:17:27.489Z
-long  UnRektCapital $10,280,160, DogeRetroSeer $5,371,201, Wanyewest69 $3,286,911
-short FasanaraCapital $82,660,294, John Wick $37,224,449, MP05 $11,682,000
-```
+It prints three names a side, each with its size. On 23 December 2026 at 16:17 UTC the three largest Bitcoin longs were $10.3M, $5.4M and $3.3M, the three largest shorts $82.7M, $37.2M and $11.7M.
 
 It takes about ten requests for Bitcoin, out of the 30 a minute you have without a key.
 
-Of all the dollars in these named positions, 84% were short. Most of that was two traders, so the split says more about FasanaraCapital and John Wick than about the crowd. The answer changes all day: run the call, or look at the [live view](https://pnl.social/demo/btc).
+Of all the dollars in these positions, 84% were short. Two accounts held most of that, so the split says more about those two than about the crowd. The answer changes all day: run the call, or look at the [live view](https://pnl.social/demo/btc).
 
 ## What each field means
 
 | Field | Meaning |
 | --- | --- |
-| `rows[].handle`, `rows[].x` | The trader's name, and the X account where one is known |
+| `rows[].handle`, `rows[].x`, `rows[].x_source` | The trader's name, the X account where one is known, and where that comes from |
 | `rows[].market_position` | Side, size, `notional_usd`, entry, leverage and `observed_at`, the moment the position was read |
 | `rows[].rank` | Place on the profit board of the window you asked for. Empty when the account is not ranked |
 | `coverage.long`, `coverage.short` | Each side's dollars, its share and its single largest position |
 | `next_offset` | Pass it as `offset` for the next page. Empty on the last one |
+
+## Where a name comes from
+
+`rows[].x_source` says who put the name to the account. Read it before you quote anybody.
+
+| `x_source` | Who says so |
+| --- | --- |
+| `venue_profile`, `app_profile`, `web3` | The trader: a profile on the exchange or in a trading app, or an on-chain name record |
+| `public_list` | A public list. Not a statement by that person or company, and it can be wrong |
+| `terminal`, or empty | Not from the trader either |
+
+The largest accounts are often named by a list only. So write "an account that a public list calls X", not "X is short".
 
 ## Three things to know before you use it
 
