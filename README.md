@@ -127,6 +127,18 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 | `openapi.json` | A snapshot of the REST specification from 17 December 2026; the [live one](https://pnl.meme/v1/tools/openapi) has more routes |
 | `examples/` | `leaderboard.py`, `long_short.py`, `track_trader.py` and `pulse.ts` |
 
+## Without code: the same data on Apify and in other agents
+
+Free, no key. Each one runs in the browser and gives a table, JSON or CSV.
+
+- [Hyperliquid whale tracker](https://apify.com/pnlsocial/hyperliquid-whale-tracker): who is long and who is short, by name, largest position first
+- [Hyperliquid leaderboard](https://apify.com/pnlsocial/hyperliquid-top-traders): top perps traders by name over 24 hours, 7 or 30 days
+- [Hyperliquid volume and open interest by day](https://apify.com/pnlsocial/hyperliquid-market-stats)
+- [Pump.fun and memecoin leaderboard](https://apify.com/pnlsocial/solana-memecoin-top-traders)
+- [Memecoin tracker and KOL calls](https://apify.com/pnlsocial/memecoin-trending-radar)
+
+Plugins for Hermes Agent and Dify: [pnl-agent-plugins](https://github.com/0motionguy/pnl-agent-plugins).
+
 ## Links
 
 - Agents and setup guides: https://pnl.social/agents
