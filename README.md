@@ -123,6 +123,7 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 - Agents and setup guides: https://pnl.social/agents
 - Docs: https://pnl.social/docs#mcp
 - The app for traders: https://pnl.meme
+- Who runs PNL: Mirko, its founder ([about](https://pnl.social/about), [@itsmiroko](https://x.com/itsmiroko)). Write to hello@pnl.social
 - Privacy: https://pnl.meme/privacy · Terms: https://pnl.meme/terms
 
 ## License

@@ -2,7 +2,7 @@
 
 Yes, there is an MCP server for Hyperliquid trader positions and leaderboards. PNL runs one at `https://pnl.meme/v1/mcp`. It ranks Hyperliquid perps traders by profit over 24 hours, 7 days or 30 days, shows the X handle behind a row where one is known, and returns an account's last read open positions with side, size, entry price, leverage and unrealised PnL. Connecting and reading need no key and no wallet.
 
-On 22 December 2026 at 13:04 UTC the 7-day board ranked 17,498 accounts. First was [koolkrypto223](https://x.com/koolkrypto223), up $1.68M over seven days (figure read at 08:01 UTC), long HYPE and LIT and short BTC. Run the calls below for the current answer.
+The board moves all day, so this page prints no names or profits. Run the calls below for the current answer.
 
 ## Connect
 
@@ -31,11 +31,11 @@ Take the `id` of a leaderboard row and pass it to `get_trader`:
 { "name": "get_trader", "arguments": { "id": "<id from the leaderboard row>" } }
 ```
 
-The answer's `positions` lists the open positions: market, side, size, notional, entry, mark, leverage and unrealised PnL. Beside it, `book` carries the read time and says whether the positions are `fresh`; a fresh book is at most 30 minutes old. Most accounts are read less often than that: on 22 December 2026 at 13:04 UTC, 1,871 of 14,511 had a fresh book, so check the status before you act on it. Use the row's `id`, because not every handle can be looked up by name yet.
+The answer's `positions` lists the open positions: market, side, size, notional, entry, mark, leverage and unrealised PnL. Beside it, `book` carries the read time and says whether the positions are `fresh`; a fresh book is at most 30 minutes old. Many accounts are read less often than that, so check the status before you act on it. Use the row's `id`, because not every handle can be looked up by name yet.
 
 ## Which ranked traders are long or short one market?
 
-Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders. At 13:04 UTC on 22 December 2026, 110 of the ranked accounts with a fresh book held HYPE: 86 long and 24 short. The `coverage` block says how many accounts were read, so an agent can tell a full count from a partial one.
+Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders. The `coverage` block says how many accounts were read, so an agent can tell a full count from a partial one.
 
 ## Limits
 
