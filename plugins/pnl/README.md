@@ -53,5 +53,5 @@ For research, allow only the data tools below. A PNL key cannot sign a wallet tr
 
 The plugin sends the tool arguments you ask about (a handle, a ticker, a Solana mint, a wallet address, a window)
 to pnl.meme and includes a PNL key in the `Authorization` header if you enter one.
-See [the API reference](https://pnl.social/docs#mcp), [privacy policy](https://pnl.meme/privacy) and [terms](https://pnl.meme/terms).
-Contact: hello@pnl.social.
+See [the API reference](https://pnl.social/docs#mcp), [privacy policy](https://pnl.meme/privacy) and [terms](https://pnl.social/terms).
+Help: https://pnl.social/support or hello@pnl.social.

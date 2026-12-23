@@ -24,9 +24,9 @@
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://pnl.social/agents",
-  "supportUrl": "https://pnl.social/agents",
+  "supportUrl": "https://pnl.social/support",
   "privacyPolicyUrl": "https://pnl.meme/privacy",
-  "termsOfServiceUrl": "https://pnl.meme/terms",
+  "termsOfServiceUrl": "https://pnl.social/terms",
   "userConfig": {
     "pnl_key": {
       "type": "string",

@@ -124,9 +124,9 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 - Docs: https://pnl.social/docs#mcp
 - The app for traders: https://pnl.meme
 - Who runs PNL: Mirko, its founder ([about](https://pnl.social/about), [@itsmiroko](https://x.com/itsmiroko)). Write to hello@pnl.social
-- Privacy: https://pnl.meme/privacy · Terms: https://pnl.meme/terms
+- Support: https://pnl.social/support · Terms: https://pnl.social/terms · Privacy: https://pnl.meme/privacy
 
 ## License
 
 The files in this repo are MIT licensed (see [LICENSE](LICENSE)). Use of the PNL server and its data is covered by
-PNL's terms: https://pnl.meme/terms.
+PNL's terms: https://pnl.social/terms.
