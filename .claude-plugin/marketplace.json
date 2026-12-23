@@ -5,12 +5,12 @@
     "email": "hello@pnl.social",
     "url": "https://pnl.social"
   },
-  "description": "Explore named traders, their trades, calls and records across Solana memecoins and Hyperliquid perps with PNL's public data tools.",
+  "description": "The traders behind the chart: who trades memecoins and Hyperliquid perps, what they hold and how they did. Reads need no key.",
   "plugins": [
     {
       "name": "pnl",
       "source": "./plugins/pnl",
-      "description": "Connect to PNL's MCP server and use a research skill covering 18 public data tools for traders, tokens, calls, wallets and perps.",
+      "description": "The traders behind the chart: who trades memecoins and Hyperliquid perps, what they hold and how they did. PNL's MCP server with a read-only research skill. Reads need no key.",
       "category": "finance",
       "tags": ["crypto", "trading", "solana", "memecoins", "hyperliquid", "perps", "traders", "leaderboard", "mcp"]
     }

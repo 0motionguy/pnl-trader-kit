@@ -38,7 +38,7 @@ def call_tool(name: str, arguments: dict) -> dict:
 
 if __name__ == "__main__":
     board = call_tool("get_leaderboard", {"board": "perps", "window": "7d", "limit": 5})
-    print(f"{board['board']} board, {board['window']}, {board['total']} traders, read at {board['read_at']}")
+    print(f"Hyperliquid perps, {board['window']}, read at {board['read_at']}")
     for row in board["rows"]:
-        # Print the whole row once to see every field the server returns.
-        print(json.dumps(row)[:200])
+        # A row has more: PnL for 24h and 30d, volume, X handle. Print sorted(row) to see every field.
+        print(f"{row['rank']:>3}  {row['handle']:<20} ${row['pnl_usd']:>12,.0f} perps PnL   holds {', '.join(row['holdings'])}")

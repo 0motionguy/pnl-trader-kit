@@ -1,12 +1,12 @@
 # PNL
 
-Ask Claude who led Hyperliquid perps this week, compare traders or find the first recorded calls on a Solana token.
+Ask Claude who is long Bitcoin on Hyperliquid and who is short, compare traders or find the first recorded calls on a Solana token.
 
 ## What it adds
 
-- **The PNL MCP server** at `https://pnl.meme/v1/mcp`: 18 read-only tools for who a trader is, who is winning on
-  the leaderboards, what a token is doing and who called it, what X is saying, a wallet's trades, fresh Solana
-  launches and the Hyperliquid perps market.
+- **The PNL MCP server** at `https://pnl.meme/v1/mcp`: read-only tools for who a trader is and what they hold, who
+  ranks on the leaderboards, what a token is doing and who called it, what X is saying, a wallet's trades, fresh
+  Solana launches and the Hyperliquid perps market.
 - **The `pnl-trader-data` skill**, which tells Claude which tool answers which question and how to report the
   answer: name the trader, give the record with its window and clock, and never turn the data into financial advice.
 
@@ -15,24 +15,26 @@ Ask Claude who led Hyperliquid perps this week, compare traders or find the firs
 In Claude Code:
 
 ```
-/plugin install pnl --marketplace 0motionguy/pnl-trader-kit
+/plugin marketplace add 0motionguy/pnl-trader-kit
+/plugin install pnl@pnl-trader-kit
 ```
 
 ## Use it
 
-Ask in plain words: "who are the best perps traders this week?", "who called $BONK?", "compare these two traders",
-"what is trending on Solana right now?". Nothing to set up: leave the optional PNL key field empty.
+Ask in plain words: "who is long Bitcoin right now, and who is short?", "who are the top perps traders this week?",
+"who called $BONK?", "compare these two traders", "what is trending on Solana right now?". Nothing to set up: leave
+the optional PNL key field empty.
 
-## 18 public data tools
+## Data tools
 
-These 18 reads work without a key. The connected server also offers trading and plan tools.
+These reads work without a key. The connected server also offers trading and plan tools.
 For research, allow only the data tools below. A PNL key cannot sign a wallet transaction.
 
 | Tool | What it answers | Main arguments |
 | --- | --- | --- |
 | `get_trader` | One trader's record: P&L by window, volume and trades; for a perps account, open positions and recent fills | `handle`, or `id` from a leaderboard row |
 | `compare_traders` | 2 to 20 traders side by side: board row, caller score and P&L windows | `handles` |
-| `get_leaderboard` | Ranked traders by board and window, a page at a time | `board` (world, traders, pump-traders, perps, ultra, clans, callers), `window` (24h, 7d, 30d), `offset` |
+| `get_leaderboard` | Ranked traders by board and window, a page at a time; with a market, who is long and who is short it | `board` (world, traders, pump-traders, perps, ultra, clans), `window` (24h, 7d, 30d), `market` (BTC, HYPE, xyz:NVDA), `offset` |
 | `get_token` | One token: market cap, liquidity, calls, the callers' records, security, risks and mindshare | `token`: Solana mint, EVM address or ticker |
 | `get_token_history` | Every call recorded on a token in a window, with the market readings beside them | `ticker` or `contract`, `window` (1h, 24h, 7d) |
 | `get_coin` | Up to 25 Solana coins at once: price, volume windows, trade flow, holders, safety, supply, all-time high, fees | `mints` |
@@ -53,5 +55,5 @@ For research, allow only the data tools below. A PNL key cannot sign a wallet tr
 
 The plugin sends the tool arguments you ask about (a handle, a ticker, a Solana mint, a wallet address, a window)
 to pnl.meme and includes a PNL key in the `Authorization` header if you enter one.
-See [the API reference](https://pnl.social/docs#mcp), [privacy policy](https://pnl.meme/privacy) and [terms](https://pnl.social/terms).
+See [the API reference](https://pnl.social/docs/mcp), [privacy policy](https://pnl.meme/privacy) and [terms](https://pnl.social/terms).
 Help: https://pnl.social/support or hello@pnl.social.

@@ -22,8 +22,8 @@ In Claude Code: `claude mcp add --transport http pnl https://pnl.meme/v1/mcp`. P
 
 | Ask | What the assistant calls |
 | --- | --- |
-| "Who made the most on Hyperliquid this week, and what do they hold now?" | `get_leaderboard` (board `perps`), then `get_trader` with the row's `id` |
-| "Are the top traders long or short HYPE?" | `get_leaderboard` with `market: "HYPE"` |
+| "Who is long Bitcoin right now, and who is short?" | `get_leaderboard` (board `perps`) with `market: "BTC"` |
+| "Who are the top Hyperliquid traders this week, and what do they hold now?" | `get_leaderboard` (board `perps`), then `get_trader` with the row's `id` |
 | "Which memecoins are being called right now, and by whom?" | `get_call_feed` |
 | "Which coins are trending, and which top callers named them?" | `get_trending_tokens` |
 | "What did this Solana wallet buy this week?" | `get_wallet_trades` |
