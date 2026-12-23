@@ -1,7 +1,7 @@
 {
   "name": "pnl-trader-kit",
-  "version": "1.0.0",
-  "description": "Connect to PNL's MCP server to research Solana memecoins and Hyperliquid perps. Compare traders and read calls without a key.",
+  "version": "1.0.1",
+  "description": "The traders behind the chart: who trades memecoins and Hyperliquid perps, what they hold and how they did. Reads need no key.",
   "mcpServers": {
     "pnl": {
       "httpUrl": "https://pnl.meme/v1/mcp"

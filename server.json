@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "meme.pnl/pnl-trader-kit",
   "title": "PNL trader kit",
-  "description": "Named traders, their live trades, calls and records across Solana memecoins and Hyperliquid perps.",
-  "version": "2.0.0",
+  "description": "The traders behind the chart: who trades a coin, what they hold, how they did. Reads need no key.",
+  "version": "2.1.0",
   "websiteUrl": "https://pnl.social/agents",
   "icons": [
     {

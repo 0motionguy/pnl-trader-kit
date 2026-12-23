@@ -45,4 +45,4 @@ One fill from a real answer on 22 December 2026, shortened, with the token left 
 
 Copying a profitable trader can still lose money.
 
-More: [Copy trading on pnl.social](https://pnl.social/copy) · [Hyperliquid MCP server](hyperliquid-mcp-server.md) · [All data tools](README.md#20-public-data-tools)
+More: [Copy trading on pnl.social](https://pnl.social/copy) · [Hyperliquid MCP server](hyperliquid-mcp-server.md) · [All data tools](README.md#data-tools)

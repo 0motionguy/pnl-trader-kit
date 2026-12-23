@@ -1,13 +1,13 @@
 # PNL trader kit: Hyperliquid trader API and crypto KOL calls for AI agents
 
 A Hyperliquid trader API and MCP server: ask who is long Bitcoin right now and who is short, see the top traders of the week, compare two of them or find out who called a Solana memecoin.
-The kit covers 20 public data tools on PNL's [MCP server](https://pnl.social/agents). Start without a key or wallet.
+The data comes from PNL's [MCP server](https://pnl.social/agents). Its read tools answer without a key or a wallet.
 
 ![Claude is asked "Who is long Bitcoin, and who is short?" PNL answers with six named Hyperliquid traders and the size of each open position, read on 22 December 2026](assets/pictures/pnl-ask.jpg)
 
 [See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
-**Guides:** [Hyperliquid MCP server: positions and leaderboards](hyperliquid-mcp-server.md) · [Let ChatGPT or Claude see what top traders buy](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [KOL calls API](kol-calls-api.md)
+**Guides:** [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md) · [Hyperliquid wallet tracker](hyperliquid-wallet-tracker.md) · [Hyperliquid MCP server: positions and leaderboards](hyperliquid-mcp-server.md) · [Let ChatGPT or Claude see what top traders buy](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [KOL calls API](kol-calls-api.md)
 
 ## Connect
 
@@ -42,11 +42,12 @@ variable. See [setup guides for other clients](https://pnl.social/integrations).
 
 ## Try it without an agent
 
-Both examples call the live server with no key and no dependencies.
+The examples call the live server with no key and no dependencies.
 
 ```sh
-python examples/leaderboard.py    # top Hyperliquid perps traders this week
-node examples/pulse.ts            # Solana launches in the last minute, and what is trending (Node 22.18+)
+python examples/leaderboard.py                    # top Hyperliquid perps traders this week
+python examples/track_trader.py koolkrypto223     # one trader's open positions, then every change
+node examples/pulse.ts                            # Solana launches in the last minute, and what is trending (Node 22.18+)
 ```
 
 The server takes one JSON-RPC message per POST and keeps no session:
@@ -58,22 +59,22 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pulse","arguments":{}}}'
 ```
 
-## 20 public data tools
+## Data tools
 
-The tools below only read data. The same server also exposes trading and plan tools. Check `tools/list` for
-your connection and allow only the reads you need. A data key cannot sign a wallet transaction.
+The tools below only read data. On 23 December 2026 we called each one without a key, and each answered. Check
+`tools/list` for your connection and allow only the reads you need.
 
 | Tool | What it answers |
 | --- | --- |
 | `get_started` | Who you are to the server, how a key is minted or bought, the plans. Free. |
 | `get_usage` | Your plan and today's allowance. Free. |
 | `get_offer` | The data access this key can add, what each option opens and costs, and how to pay in USDC from your own wallet. Free. |
-| `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts. |
+| `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts, and a Hyperliquid trader's open positions. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
-| `copy_feed` | A leader's newest fills from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. |
-| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). |
+| `copy_feed` | A leader's newest trades from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. A Solana wallet answers without a key, a Hyperliquid account needs the Starter plan. |
+| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). With `market`, for example BTC: who is long, who is short, and each side's size. |
 | `get_token` | A token's cap, liquidity, calls, caller records, security, risks and mindshare, by Solana mint, EVM address or ticker. |
-| `get_token_history` | Every call recorded on one token in a window, with the market readings beside them. |
+| `get_token_history` | The calls recorded on one token in a window, up to 200 of them, with the market readings beside them. |
 | `get_coin` | Up to 25 Solana mints: price, 5m to 24h windows, flow and holders. |
 | `get_pulse` | Coins launched on Solana in the last minute and graduated in the last hour, per launchpad. |
 | `get_call_feed` | The newest calls recorded: token, caller, cap at the call. |
@@ -88,14 +89,19 @@ your connection and allow only the reads you need. A data key cannot sign a wall
 
 Use the [live REST specification](https://pnl.meme/v1/tools/openapi) for current inputs and access requirements.
 
+**Trade and plan tools.** The same server also lists tools that act, 30 tools in all on 23 December 2026. `build_swap`
+and `send_swap` prepare and relay a Solana swap. `perps_order`, `perps_trailing_stop`, `perps_twap`, `perps_modify`,
+`perps_leverage`, `perps_cancel` and `approve_builder_fee` prepare Hyperliquid actions. Your own wallet signs each one;
+a PNL key cannot. `buy_plan` claims data access you have paid for. Leave them switched off if you only want to read.
+
 ## Keys and limits
 
 | | Limit | How |
 | --- | --- | --- |
-| No key | Public tier: 30 requests a minute, up to 20 rows a call | Nothing to do |
+| No key | 30 requests a minute, up to 20 rows a call. Shared by everyone without a key: when it is full, the answer says when to retry | Nothing to do |
 | Free key | 500 calls a day, 30 a minute | [Get a free key](https://pnl.social/dashboard) |
 | Pay per read | 0.01 USDC per successful x402 request on Base or Solana | [Preview the price](https://pnl.social/api#pay-per-call) |
-| Starter and Star packs | 30 days of access with higher limits | [Compare packs](https://pnl.meme/data) · [Check the current offer](https://pnl.meme/v1/tools/get_offer) |
+| Starter and Star packs | 30 days of access with higher limits | [Compare packs](https://pnl.social/pricing) · [Check the current offer](https://pnl.meme/v1/tools/get_offer) |
 
 For a one-off API request, [open a Hyperliquid quote](https://pnl.social/x402/v1/hyperliquid/top-traders).
 An unsigned request returns HTTP 402 with payment terms and costs nothing. Review the quote before paying.
@@ -115,16 +121,16 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 | `plugins/pnl/` | The `pnl` plugin: the server (`.mcp.json`) and the `pnl-trader-data` skill, which tells the agent which tool answers which question |
 | `gemini-extension.json` | The Gemini CLI extension |
 | `server.json` | The MCP Registry entry `meme.pnl/pnl-trader-kit` |
-| `openapi.json` | A snapshot of the REST specification |
-| `examples/` | `leaderboard.py` and `pulse.ts` |
+| `openapi.json` | A snapshot of the REST specification from 17 December 2026; the [live one](https://pnl.meme/v1/tools/openapi) has more routes |
+| `examples/` | `leaderboard.py`, `track_trader.py` and `pulse.ts` |
 
 ## Links
 
 - Agents and setup guides: https://pnl.social/agents
-- Docs: https://pnl.social/docs#mcp
+- Docs: https://pnl.social/docs/mcp
 - The app for traders: https://pnl.meme
 - Who runs PNL: Mirko, its founder ([about](https://pnl.social/about), [@itsmiroko](https://x.com/itsmiroko)). Write to hello@pnl.social
-- Support: https://pnl.social/support · Terms: https://pnl.social/terms · Privacy: https://pnl.meme/privacy
+- Support: https://pnl.social/support · Terms: https://pnl.social/terms · Privacy: https://pnl.social/privacy
 
 ## License
 

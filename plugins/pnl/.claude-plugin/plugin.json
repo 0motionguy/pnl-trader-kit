@@ -1,8 +1,8 @@
 {
   "name": "pnl",
   "displayName": "PNL",
-  "version": "1.1.0",
-  "description": "Compare Solana and Hyperliquid traders, calls and records. Connect to PNL's MCP server with a research skill covering 18 public data tools. No key needed for these reads.",
+  "version": "1.1.1",
+  "description": "The traders behind the chart: who trades memecoins and Hyperliquid perps, what they hold and how they did. PNL's MCP server with a read-only research skill. Reads need no key.",
   "author": {
     "name": "PNL",
     "email": "hello@pnl.social",
@@ -31,7 +31,7 @@
     "pnl_key": {
       "type": "string",
       "title": "PNL key (optional)",
-      "description": "Leave empty to use the 18 public data tools. Enter a PNL data key for your plan's limits.",
+      "description": "Leave empty: the data tools answer without a key. Enter a PNL data key for your plan's limits.",
       "sensitive": true
     }
   }

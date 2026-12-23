@@ -31,11 +31,11 @@ Take the `id` of a leaderboard row and pass it to `get_trader`:
 { "name": "get_trader", "arguments": { "id": "<id from the leaderboard row>" } }
 ```
 
-The answer's `positions` lists the open positions: market, side, size, notional, entry, mark, leverage and unrealised PnL. Beside it, `book` carries the read time and says whether the positions are `fresh`; a fresh book is at most 30 minutes old. Many accounts are read less often than that, so check the status before you act on it. Use the row's `id`, because not every handle can be looked up by name yet.
+The answer's `positions` lists the open positions: market, side, size, notional, entry, mark, leverage and unrealised PnL. Beside it, `book` carries the read time and says whether the positions are `fresh`; a fresh book is at most 30 minutes old. Many accounts are read less often than that, so check the status before you act on it. The name works too: `{ "handle": "<name from the leaderboard>" }`. On 23 December 2026 we looked up the 20 top ranked names of the 7-day board, and each was found. Use the `id` when two traders share a name.
 
 ## Which ranked traders are long or short one market?
 
-Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders. The `coverage` block says how many accounts were read, so an agent can tell a full count from a partial one.
+Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders. The `coverage` block says how many accounts were read, so an agent can tell a full count from a partial one. A worked example with names and sizes: [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md)
 
 ## Limits
 
@@ -51,4 +51,4 @@ Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer
 - You want an on-chain copy of every order: read Hyperliquid's own [info endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint).
 - You want to know who the traders are, how they rank and what they hold: that is what this one is for.
 
-More: [See what top traders buy from ChatGPT or Claude](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [All data tools](README.md#20-public-data-tools)
+More: [See what top traders buy from ChatGPT or Claude](chatgpt-claude-top-crypto-traders.md) · [Hyperliquid wallet tracker](hyperliquid-wallet-tracker.md) · [Copy trading without holding user funds](copy-trading-api.md) · [All data tools](README.md#data-tools)
