@@ -36,7 +36,7 @@ For research, allow only the data tools below. A PNL key cannot sign a wallet tr
 | `compare_traders` | 2 to 20 traders side by side: board row, caller score and P&L windows | `handles` |
 | `get_leaderboard` | Ranked traders by board and window, a page at a time; with a market, who is long and who is short it | `board` (world, traders, pump-traders, perps, ultra, clans), `window` (24h, 7d, 30d), `market` (BTC, HYPE, xyz:NVDA), `offset` |
 | `get_token` | One token: market cap, liquidity, calls, the callers' records, security, risks and mindshare | `token`: Solana mint, EVM address or ticker |
-| `get_token_history` | Every call recorded on a token in a window, with the market readings beside them | `ticker` or `contract`, `window` (1h, 24h, 7d) |
+| `get_token_history` | The calls recorded on a token in a window, up to 200, with the market readings beside them | `ticker` or `contract`, `window` (1h, 24h, 7d) |
 | `get_coin` | Up to 25 Solana coins at once: price, volume windows, trade flow, holders, safety, supply, all-time high, fees | `mints` |
 | `get_pulse` | Coins launched on Solana in the last minute and graduated in the last hour, per launchpad | none |
 | `get_call_feed` | The newest calls recorded, newest first: token, caller, market cap at the call | `limit` |

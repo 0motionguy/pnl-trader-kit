@@ -34,7 +34,9 @@ curl https://api.hyperliquid.xyz/info \
   -d '{"type":"clearinghouseState","user":"<0x address>"}'
 ```
 
-`assetPositions` holds the open positions and `marginSummary` the account value. This is the source, read at the moment you ask. It does not tell you whose account it is. The fields are in [Hyperliquid's documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals).
+`assetPositions` holds the open positions and `marginSummary` the account value. This is the source, read at the moment you ask. It does not tell you whose account it is.
+
+One call covers one group of markets. Without `dex` you get the main crypto perps only. Stocks, indices and other markets sit in separate groups (11 groups in all on 23 December 2026): list them with `{"type":"perpDexs"}` and ask again for each, for example with `"dex":"xyz"`, or a large position can be missing from your answer. The fields are in [Hyperliquid's documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals).
 
 ## Which one to use
 

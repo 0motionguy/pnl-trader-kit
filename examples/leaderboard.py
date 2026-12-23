@@ -40,5 +40,7 @@ if __name__ == "__main__":
     board = call_tool("get_leaderboard", {"board": "perps", "window": "7d", "limit": 5})
     print(f"Hyperliquid perps, {board['window']}, read at {board['read_at']}")
     for row in board["rows"]:
+        # "BTC S" is a short, "HYPE L" a long
+        held = [f"{market} {'short' if side == 'S' else 'long'}" for market, side in (h.rsplit(" ", 1) for h in row["holdings"])]
         # A row has more: PnL for 24h and 30d, volume, X handle. Print sorted(row) to see every field.
-        print(f"{row['rank']:>3}  {row['handle']:<20} ${row['pnl_usd']:>12,.0f} perps PnL   holds {', '.join(row['holdings'])}")
+        print(f"{row['rank']:>3}  {row['handle']:<20} ${row['pnl_usd']:>12,.0f} perps PnL   open: {', '.join(held) or 'nothing'}")
