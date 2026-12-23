@@ -3,7 +3,9 @@
 A Hyperliquid trader API and MCP server: ask who is long Bitcoin right now and who is short, see the top traders of the week, compare two of them or find out who called a Solana memecoin.
 The data comes from PNL's [MCP server](https://pnl.social/agents). Its read tools answer without a key or a wallet.
 
-![Claude is asked "Who is long Bitcoin, and who is short?" PNL answers with six named Hyperliquid traders and the size of each open position, read on 22 December 2026](assets/pictures/pnl-ask.jpg)
+![Claude is asked "Who is long Bitcoin, and who is short?" PNL answers with six ranked Hyperliquid traders by name and the size of each open position, read on 22 December 2026](assets/pictures/pnl-ask.jpg)
+
+The picture shows six traders from the profit ranking. The largest positions are often held by others: [who is long and who is short, by size](hyperliquid-long-short.md).
 
 [See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
@@ -46,6 +48,7 @@ The examples call the live server with no key and no dependencies.
 
 ```sh
 python examples/leaderboard.py                    # top Hyperliquid perps traders this week
+python examples/long_short.py                     # the largest named Bitcoin longs and shorts
 python examples/track_trader.py koolkrypto223     # one trader's open positions, then every change
 node examples/pulse.ts                            # Solana launches in the last minute, and what is trending (Node 22.18+)
 ```
@@ -72,7 +75,7 @@ The tools below only read data. On 23 December 2026 we called each one without a
 | `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts, and a Hyperliquid trader's open positions. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
 | `copy_feed` | A leader's newest trades from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. A Solana wallet answers without a key, a Hyperliquid account needs the Starter plan. |
-| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). With `market`, for example BTC: who is long, who is short, and each side's size. |
+| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). With `market`, for example BTC: who is long, who is short, and each side's size. Rows come in profit order; the largest position per side is in `coverage`. |
 | `get_token` | A token's cap, liquidity, calls, caller records, security, risks and mindshare, by Solana mint, EVM address or ticker. |
 | `get_token_history` | The calls recorded on one token in a window, up to 200 of them, with the market readings beside them. |
 | `get_coin` | Up to 25 Solana mints: price, 5m to 24h windows, flow and holders. |
@@ -122,7 +125,7 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 | `gemini-extension.json` | The Gemini CLI extension |
 | `server.json` | The MCP Registry entry `meme.pnl/pnl-trader-kit` |
 | `openapi.json` | A snapshot of the REST specification from 17 December 2026; the [live one](https://pnl.meme/v1/tools/openapi) has more routes |
-| `examples/` | `leaderboard.py`, `track_trader.py` and `pulse.ts` |
+| `examples/` | `leaderboard.py`, `long_short.py`, `track_trader.py` and `pulse.ts` |
 
 ## Links
 

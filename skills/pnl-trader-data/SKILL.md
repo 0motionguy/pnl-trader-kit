@@ -41,8 +41,11 @@ tools. Keep this skill read-only. Do not initiate trades, approvals, payments or
 
 Common chains of calls:
 
-- **"Who is long Bitcoin, and who is short?"** `get_leaderboard` with `board: perps`, `market: BTC`. Each row's
-  `market_position` has the side, the size and the time it was read; `coverage` has each side's dollars.
+- **"Who is long Bitcoin, and who is short?"** `get_leaderboard` with `board: perps`, `market: BTC`. Read
+  `coverage.long.largest` and `coverage.short.largest` first: the largest position on each side. The rows come in
+  order of 7-day profit, 20 a page, not by size. To name more than one per side, follow `next_offset` to the last
+  page and sort by `market_position.notional_usd`. Call a position the largest only after one of these two steps.
+  Give each one's side, size and `observed_at`, the time it was read.
 - **"Who are the top perps traders this week?"** `get_leaderboard` with `board: perps`, `window: 7d`; then
   `get_trader` with a row's `id` for the record and open positions.
 - **"Who called $TICKER?"** `get_token_history` for the calls in order; `get_token` for the token itself;

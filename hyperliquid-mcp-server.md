@@ -35,7 +35,7 @@ The answer's `positions` lists the open positions: market, side, size, notional,
 
 ## Which ranked traders are long or short one market?
 
-Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders. The `coverage` block says how many accounts were read, so an agent can tell a full count from a partial one. A worked example with names and sizes: [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md)
+Add `market` to the leaderboard call, for example `"market": "HYPE"`. The answer counts holders on each side and names the traders, in order of profit and not by size: the largest position per side is in `coverage.long.largest` and `coverage.short.largest`. The `coverage` block also says how many accounts were read, so an agent can tell a full count from a partial one. A worked example with names and sizes: [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md)
 
 ## Limits
 
