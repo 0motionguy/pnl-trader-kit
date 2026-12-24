@@ -42,9 +42,10 @@ tools. Keep this skill read-only. Do not initiate trades, approvals, payments or
 Common chains of calls:
 
 - **"Who is long Bitcoin, and who is short?"** `get_leaderboard` with `board: perps`, `market: BTC`. Read
-  `coverage.long.largest` and `coverage.short.largest` first: the largest position on each side. The rows come in
-  order of 7-day profit, 20 a page, not by size. To name more than one per side, follow `next_offset` to the last
-  page and sort by `market_position.notional_usd`. Call a position the largest only after one of these two steps.
+  `coverage.long.largest` and `coverage.short.largest` first: the largest position on each side. The rows come
+  largest position first, both sides mixed, 20 a page (`ordered_by` says `position_size`). To name more per side,
+  read down the page and follow `next_offset` if one side runs short. One name can stand on several accounts: then
+  say "one of the accounts under this name".
   Give each one's side, size and `observed_at`, the time it was read. When `x_source` is `public_list` or empty, say
   that a public list gives the name and nobody confirmed it, above all for a company.
 - **"Who are the top perps traders this week?"** `get_leaderboard` with `board: perps`, `window: 7d`; then

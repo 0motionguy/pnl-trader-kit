@@ -75,7 +75,7 @@ The tools below only read data. On 23 December 2026 we called each one without a
 | `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts, and a Hyperliquid trader's open positions. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
 | `copy_feed` | A leader's newest trades from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. A Solana wallet answers without a key, a Hyperliquid account needs the Starter plan. |
-| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). With `market`, for example BTC: who is long, who is short, and each side's size. Rows come in profit order; the largest position per side is in `coverage`. |
+| `get_leaderboard` | Ranked traders by board (world, traders, pump-traders, perps, ultra, clans) and window (24h, 7d, 30d). With `market`, for example BTC: who is long, who is short, and each side's size. The largest position comes first; the largest per side is also in `coverage`. |
 | `get_token` | A token's cap, liquidity, calls, caller records, security, risks and mindshare, by Solana mint, EVM address or ticker. |
 | `get_token_history` | The calls recorded on one token in a window, up to 200 of them, with the market readings beside them. |
 | `get_coin` | Up to 25 Solana mints: price, 5m to 24h windows, flow and holders. |

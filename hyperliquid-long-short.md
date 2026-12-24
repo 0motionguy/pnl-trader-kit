@@ -11,13 +11,13 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_leaderboard","arguments":{"board":"perps","window":"7d","market":"BTC","limit":20}}}'
 ```
 
-**This returns 20 rows in order of 7-day profit, not by size.** For the largest position on each side, read `coverage.long.largest` and `coverage.short.largest` in the same answer. For the largest three or ten, follow `next_offset` to the last page and sort by `market_position.notional_usd`. On 23 December 2026 at 16:15 UTC the largest Bitcoin short on page one was $2.2M; the largest of all was $82.6M and stood on the last page.
+**This returns 20 rows, the largest position first, both sides mixed** (`ordered_by: "position_size"` in the answer says so). The largest position on each side also stands in `coverage.long.largest` and `coverage.short.largest`. For more than one page, follow `next_offset`. Until 24 December 2026 the rows came in order of 7-day profit: code that read every page and sorted by itself still works, it only asks more often than it has to.
 
 In Claude, ChatGPT, Codex or Cursor, connect `https://pnl.meme/v1/mcp` and ask: "Who is long Bitcoin right now, and who is short?" Setup for each client: [guides](https://pnl.social/integrations).
 
 ## The largest three on each side, in Python
 
-[`examples/long_short.py`](examples/long_short.py) reads every page and sorts by size. It needs no key and no package; `call_tool` comes from [`leaderboard.py`](examples/leaderboard.py) beside it:
+[`examples/long_short.py`](examples/long_short.py) asks for one page after the other until it has three traders on each side. It needs no key and no package; `call_tool` comes from [`leaderboard.py`](examples/leaderboard.py) beside it:
 
 ```python
 import sys
@@ -25,21 +25,22 @@ import sys
 from leaderboard import call_tool
 
 STATED = {"venue_profile", "app_profile", "web3"}  # the trader's own profile or record; every other name gets a *
-market, rows, offset = sys.argv[1] if len(sys.argv) > 1 else "BTC", {}, 0
-while offset is not None:  # rows come in profit order, 20 a page: read them all before you sort by size
+market, sides, offset = sys.argv[1] if len(sys.argv) > 1 else "BTC", {"long": [], "short": []}, 0
+while offset is not None and min(map(len, sides.values())) < 3:  # rows come largest position first, 20 a page
     page = call_tool("get_leaderboard", {"board": "perps", "market": market, "limit": 20, "offset": offset})
-    rows.update({row["id"]: row for row in page["rows"]})
+    for row in page["rows"]:
+        held = row["market_position"]
+        name = row["handle"] + ("" if row.get("x_source") in STATED else "*")
+        sides[held["side"]].append((held["notional_usd"] or 0, name))
     offset = page.get("next_offset")
 print(f"{market}, read at {page['read_at']}. * = the name is not from the trader")
-for side in ("long", "short"):
-    held = [(row["market_position"]["notional_usd"] or 0, row["handle"] + ("" if row.get("x_source") in STATED else "*"))
-            for row in rows.values() if row["market_position"]["side"] == side]
-    print(f"{side:<5}", ", ".join(f"{name} ${usd:,.0f}" for usd, name in sorted(held, reverse=True)[:3]) or "nobody PNL can name")
+for side, held in sides.items():
+    print(f"{side:<5}", ", ".join(f"{name} ${usd:,.0f}" for usd, name in held[:3]) or "nobody PNL can name")
 ```
 
 It prints three names a side, each with its size. On 23 December 2026 at 16:17 UTC the three largest Bitcoin longs were $10.3M, $5.4M and $3.3M, the three largest shorts $82.7M, $37.2M and $11.7M.
 
-It takes about ten requests for Bitcoin, out of the 30 a minute you have without a key.
+For Bitcoin that is one request, out of the 30 a minute you have without a key.
 
 Of all the dollars in these positions, 84% were short. Two accounts held most of that, so the split says more about those two than about the crowd. The answer changes all day: run the call, or look at the [live view](https://pnl.social/demo/btc).
 
