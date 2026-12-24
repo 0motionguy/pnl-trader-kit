@@ -1,13 +1,13 @@
 # Crypto KOL calls API: who called which token, and how the call performed
 
-PNL's KOL calls API returns the calls that crypto KOLs and callers make: the token, the caller's public handle, the time and the market cap at the call. For callers PNL holds a record on, it also returns how their calls performed: how many calls in 30 days, the share that doubled and the median peak multiple. Those records were last refreshed in October 2026; new calls arrive live. It is served on PNL's [MCP server](https://pnl.social/agents) at `https://pnl.meme/v1/mcp` and over the [REST API](https://pnl.social/api).
+PNL's KOL calls API returns the calls that crypto KOLs and callers make: the token, the caller's public handle, the time and the market cap at the call. For callers on PNL's boards, it also returns up to three of their best calls: the market cap at the call, the highest one after it and the multiple. New calls arrive live. It is served on PNL's [MCP server](https://pnl.social/agents) at `https://pnl.meme/v1/mcp` and over the [REST API](https://pnl.social/api).
 
 ## What you can ask
 
 | Question | Tool | Inputs |
 | --- | --- | --- |
 | What is being called right now? | `get_call_feed` | `limit` (up to 50 with a key, 20 without). Newest first |
-| How did a caller's calls perform? | `compare_traders` | `handles`: 2 to 20 handles. `pump_caller` is the 30-day record with its refresh date, `plays` up to three of the best plays |
+| How did a caller's calls perform? | `compare_traders` | `handles`: 2 to 20 handles. `plays` holds up to three of the best calls. `pump_caller`, a 30-day record, has been empty since 24 December 2026 |
 | Who called the coins trending now, and what have those callers earned? | `get_trending_tokens` | `limit`. Each coin's `top_callers`: handle, time of the call and realised PnL |
 | Which calls were made on one token? | `get_token_history` | `ticker` or `contract`, `window: "1h" \| "24h" \| "7d"`. The calls, and the market readings of the same window as a separate series |
 
@@ -41,18 +41,17 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"compare_traders","arguments":{"handles":["MISIAaa","rodotfun"]}}}'
 ```
 
-The record of one caller, from an answer of 22 December 2026, shortened:
+One of the calls in `plays`, from an answer of 24 December 2026, shortened:
 
 ```json
-{ "pump_caller": { "calls_30d": 100, "ran_2x_rate": 0.23, "median_peak_multiple_30d": 1.3, "refreshed_at": "2026-10-22T18:06:01.720Z" } }
+{ "play": "call", "token": { "ticker": "MOSAIC" }, "at": "2026-11-29T15:28:47.124Z", "entry_cap_usd": 4338, "peak_cap_usd": 51248, "multiple": 11.8 }
 ```
 
-Judge a caller by this record: 23 of 100 calls doubled, and the median call peaked at 1.3 times its entry. The same caller's three `plays` showed 20, 11.8 and 11.5 times: `plays` holds only the best ones, and these three are newer than the record.
+**Do not judge a caller by `plays` alone.** It holds only the best ones. The same caller's last 30-day record, counted in October 2026, said that 23 of 100 calls doubled and that the median call peaked at 1.3 times its entry, while the three `plays` showed 20, 11.8 and 11.5 times. PNL took such records out of its answers on 24 December 2026, because they were too old. To judge a caller today, collect the calls from `get_call_feed` and score every one of them.
 
 - A multiple is the highest point after the call, not what anybody earned.
 - A multiple in the thousands can be a bad price reading. Check the coin before you repeat it.
 - `plays` can also hold a `ride`, a position the trader held, which has no `peak_cap_usd`.
-- When the record counted no calls in its 30 days, `calls_30d` is 0 and the rates are null, even if `plays` lists newer calls.
 
 ## Limits to know
 

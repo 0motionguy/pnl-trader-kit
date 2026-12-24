@@ -39,6 +39,9 @@ gemini extensions install https://github.com/0motionguy/pnl-trader-kit
 url = "https://pnl.meme/v1/mcp"
 ```
 
+**Claude app, or anywhere you only want to ask.** A second, smaller address: `https://pnl.social/mcp`. Five tools that only read, no key, nothing that prepares a trade.
+[The steps in the Claude app](https://pnl.social/docs/mcp)
+
 For keyed use in Codex, add `bearer_token_env_var = "PNL_KEY"` to the same section after setting the environment
 variable. See [setup guides for other clients](https://pnl.social/integrations).
 
