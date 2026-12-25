@@ -82,7 +82,7 @@ The ticket waits ten minutes for your tap, and nothing moves before it. On 25 De
 | Tool on `pnl-trade` | What it asks you for |
 | --- | --- |
 | `propose_perps` | A long, a short or a close on a Hyperliquid crypto market |
-| `propose_trade` | A buy or a sale of a Solana token |
+| `propose_trade` | The sale of a Solana token you hold |
 | `propose_copy`, `propose_follow` | To copy or follow a trader; you set the size and the limits |
 | `list_proposals` | Nothing: it shows what became of each ticket |
 
