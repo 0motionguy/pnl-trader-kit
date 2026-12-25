@@ -147,6 +147,8 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 
 ## New in December 2026
 
+- 25 December: in the PNL Terminal, one press at the chart opens a long or a short, and what your perps account lacks comes from your wallet by itself.
+- 25 December: one press adds margin to a cross position that is close to its liquidation.
 - 25 December: an agent's trade waits in the PNL Terminal for one tap from you.
 - 25 December: plans by card, month by month, or by crypto for 30 days.
 - 24 December: ten keys on one login, and [a smaller address](https://pnl.social/docs/mcp) for the Claude app that only reads.
@@ -154,7 +156,7 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 - 22 December: who is long and who is short, [the largest position first](hyperliquid-long-short.md).
 
 The terminal shows the same traders on a live chart. It trades [318 perps on Hyperliquid](https://terminal.pnl.social/markets/), stocks and gold among them, and
-coins on Solana, Base, BNB Chain and Ethereum. It [copies a trader by name](https://terminal.pnl.social/copy-trading/): one trade, what they hold now, or every trade while the terminal is open.
+coins on Solana, Base, BNB Chain, Ethereum and Robinhood Chain. One press at the chart opens a long or a short; TWAP, Scale and Swarm orders are paid from the same balance. It [copies a trader by name](https://terminal.pnl.social/copy-trading/): one trade, what they hold now, or every trade while the terminal is open.
 
 ## What is in this repo
 
