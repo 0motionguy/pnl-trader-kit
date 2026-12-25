@@ -7,7 +7,7 @@ The data comes from PNL's [MCP server](https://pnl.social/agents). Its 20 read t
 
 The picture shows six traders from the profit ranking. The largest positions are often held by others: [who is long and who is short, by size](hyperliquid-long-short.md).
 
-[Open the PNL Terminal](https://terminal.pnl.social) · [What it does](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
+[Open the PNL Terminal](https://terminal.pnl.social) · [What it is](https://terminal.pnl.social/about/) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
 **Guides:** [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md) · [Hyperliquid wallet tracker](hyperliquid-wallet-tracker.md) · [Hyperliquid MCP server: positions and leaderboards](hyperliquid-mcp-server.md) · [Let ChatGPT or Claude see what top traders buy](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [KOL calls API](kol-calls-api.md)
 
@@ -76,7 +76,8 @@ claude mcp add --transport http pnl-trade https://terminal.pnl.social/api/pnl/ag
 ```
 
 Open [the terminal](https://terminal.pnl.social), sign in with X and paste the same key under Agents. Then tell your agent: "Long BTC for $50."
-The ticket waits ten minutes for your tap, and nothing moves before it.
+The ticket waits ten minutes for your tap, and nothing moves before it. On 25 December 2026 a real one was filled 1.3 seconds after the tap.
+[How it works, step by step](https://terminal.pnl.social/agents/)
 
 | Tool on `pnl-trade` | What it asks you for |
 | --- | --- |
@@ -152,8 +153,8 @@ If you write your own client in Python with `urllib`, set a `user-agent` header:
 - 23 December: stop and target in the same signature as the entry, trailing stop, TWAP, and stocks on Hyperliquid.
 - 22 December: who is long and who is short, [the largest position first](hyperliquid-long-short.md).
 
-The terminal shows the same traders on a live chart. It trades Hyperliquid perps, stocks and gold among them, and coins on Solana, Base,
-BNB Chain and Ethereum, and it copies one trade of a trader or all of them, with the limits you set.
+The terminal shows the same traders on a live chart. It trades [318 perps on Hyperliquid](https://terminal.pnl.social/markets/), stocks and gold among them, and
+coins on Solana, Base, BNB Chain and Ethereum. It [copies a trader by name](https://terminal.pnl.social/copy-trading/): one trade, what they hold now, or every trade while the terminal is open.
 
 ## What is in this repo
 
