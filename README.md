@@ -1,13 +1,13 @@
 # PNL trader kit: Hyperliquid trader API and crypto KOL calls for AI agents
 
 A Hyperliquid trader API and MCP server: ask who is long Bitcoin right now and who is short, see the top traders of the week, compare two of them or find out who called a Solana memecoin.
-The data comes from PNL's [MCP server](https://pnl.social/agents). Its read tools answer without a key or a wallet.
+The data comes from PNL's [MCP server](https://pnl.social/agents). Its 20 read tools answer without a key or a wallet. Your agent can also trade: it sends the order, and your own wallet decides ([how](#let-your-agent-trade)).
 
 ![Claude is asked "Who is long Bitcoin, and who is short?" PNL answers with six ranked Hyperliquid traders by name and the size of each open position, read on 22 December 2026](assets/pictures/pnl-ask.jpg)
 
 The picture shows six traders from the profit ranking. The largest positions are often held by others: [who is long and who is short, by size](hyperliquid-long-short.md).
 
-[See trades on a chart](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
+[Open the PNL Terminal](https://terminal.pnl.social) · [What it does](https://pnl.social/terminal) · [Explore the API](https://pnl.social/api) · [Preview a paid read](https://pnl.social/api#pay-per-call)
 
 **Guides:** [Who is long and who is short Bitcoin right now?](hyperliquid-long-short.md) · [Hyperliquid wallet tracker](hyperliquid-wallet-tracker.md) · [Hyperliquid MCP server: positions and leaderboards](hyperliquid-mcp-server.md) · [Let ChatGPT or Claude see what top traders buy](chatgpt-claude-top-crypto-traders.md) · [Copy trading without holding user funds](copy-trading-api.md) · [KOL calls API](kol-calls-api.md)
 
@@ -65,6 +65,30 @@ curl https://pnl.meme/v1/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pulse","arguments":{}}}'
 ```
 
+## Let your agent trade
+
+A PNL key never moves money. There are two ways, and in both your own wallet has the last word.
+
+**You approve each trade with one tap, in the PNL Terminal.** Add the terminal's own MCP server, with the same free PNL key:
+
+```sh
+claude mcp add --transport http pnl-trade https://terminal.pnl.social/api/pnl/agents/mcp --header "Authorization: Bearer $PNL_KEY"
+```
+
+Open [the terminal](https://terminal.pnl.social), sign in with X and paste the same key under Agents. Then tell your agent: "Long BTC for $50."
+The ticket waits ten minutes for your tap, and nothing moves before it.
+
+| Tool on `pnl-trade` | What it asks you for |
+| --- | --- |
+| `propose_perps` | A long, a short or a close on a Hyperliquid crypto market |
+| `propose_trade` | A buy or a sale of a Solana token |
+| `propose_copy`, `propose_follow` | To copy or follow a trader; you set the size and the limits |
+| `list_proposals` | Nothing: it shows what became of each ticket |
+
+**Your agent signs with its own wallet.** The tools on `https://pnl.meme/v1/mcp` prepare the order and your agent's wallet signs it:
+an entry with stop and target in one signature, a trailing stop and a TWAP that go on with your agent closed, and swaps on Solana.
+[Agent instructions](https://pnl.social/.well-known/agent-skills/pnl-trading/SKILL.md)
+
 ## Data tools
 
 The tools below only read data. On 23 December 2026 we called each one without a key, and each answered. Check
@@ -74,7 +98,7 @@ The tools below only read data. On 23 December 2026 we called each one without a
 | --- | --- |
 | `get_started` | Who you are to the server, how a key is minted or bought, the plans. Free. |
 | `get_usage` | Your plan and today's allowance. Free. |
-| `get_offer` | The data access this key can add, what each option opens and costs, and how to pay in USDC from your own wallet. Free. |
+| `get_offer` | The data access this key can add, what each option opens and costs, and how to pay. Free. |
 | `get_trader` | A trader by handle, passport ID or leaderboard row: board PnL, volume, plays, linked accounts, and a Hyperliquid trader's open positions. |
 | `compare_traders` | 2 to 20 handles in one table: board row, caller score and stored PnL windows. |
 | `copy_feed` | A leader's newest trades from PNL's record, each with the call that would copy it from your own wallet; you choose the size and sign. A Solana wallet answers without a key, a Hyperliquid account needs the Starter plan. |
@@ -105,9 +129,10 @@ a PNL key cannot. `buy_plan` claims data access you have paid for. Leave them sw
 | | Limit | How |
 | --- | --- | --- |
 | No key | 30 requests a minute, up to 20 rows a call. Shared by everyone without a key: when it is full, the answer says when to retry | Nothing to do |
-| Free key | 500 calls a day, 30 a minute | [Get a free key](https://pnl.social/dashboard) |
+| Free key | 500 calls a day, 30 a minute. The first 7 days run on Starter, once per internet connection every 30 days | [Get a free key](https://pnl.social/dashboard), sign in with Google |
 | Pay per read | 0.01 USDC per successful x402 request on Base or Solana | [Preview the price](https://pnl.social/api#pay-per-call) |
-| Starter and Star packs | 30 days of access with higher limits | [Compare packs](https://pnl.social/pricing) · [Check the current offer](https://pnl.meme/v1/tools/get_offer) |
+| Starter, $29 for 30 days | 10,000 calls a day, 120 a minute, 1 live stream | [Pay by card or crypto](https://pnl.social/pricing) |
+| Star, $89 for 30 days | 50,000 calls a day, 300 a minute, 5 live streams | [Pay by card or crypto](https://pnl.social/pricing) |
 
 For a one-off API request, [open a Hyperliquid quote](https://pnl.social/x402/v1/hyperliquid/top-traders).
 An unsigned request returns HTTP 402 with payment terms and costs nothing. Review the quote before paying.
@@ -118,6 +143,17 @@ PNL key setting. Keep keys out of prompts, screenshots and source control.
 
 If you write your own client in Python with `urllib`, set a `user-agent` header: the default one is refused with 403.
 `requests`, `httpx` and the MCP SDKs work as they are.
+
+## New in December 2026
+
+- 25 December: an agent's trade waits in the PNL Terminal for one tap from you.
+- 25 December: plans by card, month by month, or by crypto for 30 days.
+- 24 December: ten keys on one login, and [a smaller address](https://pnl.social/docs/mcp) for the Claude app that only reads.
+- 23 December: stop and target in the same signature as the entry, trailing stop, TWAP, and stocks on Hyperliquid.
+- 22 December: who is long and who is short, [the largest position first](hyperliquid-long-short.md).
+
+The terminal shows the same traders on a live chart. It trades Hyperliquid perps, stocks and gold among them, and coins on Solana, Base,
+BNB Chain and Ethereum, and it copies one trade of a trader or all of them, with the limits you set.
 
 ## What is in this repo
 
