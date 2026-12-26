@@ -75,7 +75,7 @@ A PNL key never moves money. There are two ways, and in both your own wallet has
 claude mcp add --transport http pnl-trade https://terminal.pnl.social/api/pnl/agents/mcp --header "Authorization: Bearer $PNL_KEY"
 ```
 
-Open [the terminal](https://terminal.pnl.social), sign in with X and paste the same key under Agents. Then tell your agent: "Long BTC for $50."
+Open [the terminal](https://terminal.pnl.social), sign in with X or Google and paste the same key under Agents. Then tell your agent: "Long BTC for $50."
 The ticket waits ten minutes for your tap, and nothing moves before it. On 25 December 2026 a real one was filled 1.3 seconds after the tap.
 [How it works, step by step](https://terminal.pnl.social/agents/)
 
