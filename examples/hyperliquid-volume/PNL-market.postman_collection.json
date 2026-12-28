@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "PNL | Two finished days on Hyperliquid",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Read stored Hyperliquid perpetual futures volume. No API key. A read on 2026-12-26 at 16:46:21 UTC put 24 December at $4,689,881,403 and 25 December at $4,400,036,013. That was a decrease of $289,845,390. Values change as the scan advances. A later unfinished day is excluded. If the read fails or is stale, try later. Wait on HTTP 429. Never paste a wallet secret.\n\n[Wallet trade docs and scan coverage](https://pnl.social/tools/get-wallet-trades?utm_source=postman&utm_medium=developer&utm_campaign=free_tools&utm_content=wallet_docs)"
+  },
+  "item": [
+    {
+      "name": "Compare finished daily volumes",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_perps_market\",\n    \"arguments\": {\n      \"window\": \"7d\"\n    }\n  }\n}"
+        },
+        "url": "https://pnl.meme/v1/mcp",
+        "description": "Select Send. In Test Results, compare the last two UTC days completed before the scan. A missing day means the comparison is unavailable. See the example in the collection description. No wallet or account required."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read two finished UTC days\", () => {",
+              "  pm.expect(pm.response.code, \"Read unavailable. On 429, wait before retrying.\").to.equal(200);",
+              "  const rpc = pm.response.json();",
+              "  pm.expect(rpc.id).to.equal(1);",
+              "  pm.expect(rpc.error).to.be.undefined;",
+              "  pm.expect(rpc.result.isError, \"No usable read\").not.to.equal(true);",
+              "  const data = JSON.parse(rpc.result.content[0].text);",
+              "  const at = Date.parse(data.as_of), day = 86400000;",
+              "  pm.expect(data.window).to.equal(\"7d\");",
+              "  pm.expect(data.stale, \"Stale or unknown coverage\").to.equal(false);",
+              "  pm.expect(Date.now() - at, \"Check scan age\").to.be.within(0, 2 * day);",
+              "  const dates = [2, 1].map(n => new Date(at - day * n).toISOString().slice(0, 10));",
+              "  const v = dates.map(d => {",
+              "    const rows = data.days.filter(r => r.day === d);",
+              "    pm.expect(rows.length, \"Missing or duplicate day \" + d).to.equal(1);",
+              "    pm.expect(Number.isFinite(rows[0].volume_usd) && rows[0].volume_usd >= 0, \"Unknown volume on \" + d).to.equal(true);",
+              "    return rows[0].volume_usd;",
+              "  });",
+              "  const lag = dates[1] === new Date(Date.now()-day).toISOString().slice(0,10) ? \"\" : \" (behind yesterday)\";",
+              "  const delta = Math.round(v[1] - v[0]);",
+              "  pm.test(dates.join(\" to \") + \" | change USD \" + delta + \" | read \" + new Date(at).toISOString() + lag, () => pm.expect(Number.isFinite(delta)).to.equal(true));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
