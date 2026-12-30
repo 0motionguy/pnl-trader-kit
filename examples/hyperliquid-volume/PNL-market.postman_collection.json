@@ -2,7 +2,7 @@
   "info": {
     "name": "PNL | Two finished days on Hyperliquid",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Read stored Hyperliquid perpetual futures volume. No API key. A read on 2026-12-26 at 16:46:21 UTC put 24 December at $4,689,881,403 and 25 December at $4,400,036,013. That was a decrease of $289,845,390. Values change as the scan advances. A later unfinished day is excluded. If the read fails or is stale, try later. Wait on HTTP 429. Never paste a wallet secret.\n\n[Wallet trade docs and scan coverage](https://pnl.social/tools/get-wallet-trades?utm_source=postman&utm_medium=developer&utm_campaign=free_tools&utm_content=wallet_docs)"
+    "description": "Read stored perpetual futures volume of Hyperliquid's main exchange, without xyz and the other builder exchanges. No API key. A read on 2026-12-26 at 16:46:21 UTC put 24 December at $4,689,881,403 and 25 December at $4,400,036,013. That was a decrease of $289,845,390. Values change as the scan advances. A later unfinished day is excluded. If the read fails or is stale, try later. Wait on HTTP 429. Never paste a wallet secret.\n\n[Wallet trade docs and scan coverage](https://pnl.social/tools/get-wallet-trades?utm_source=postman&utm_medium=developer&utm_campaign=free_tools&utm_content=wallet_docs)"
   },
   "item": [
     {
@@ -53,8 +53,9 @@
               "  const v = dates.map(d => {",
               "    const rows = data.days.filter(r => r.day === d);",
               "    pm.expect(rows.length, \"Missing or duplicate day \" + d).to.equal(1);",
-              "    pm.expect(Number.isFinite(rows[0].volume_usd) && rows[0].volume_usd >= 0, \"Unknown volume on \" + d).to.equal(true);",
-              "    return rows[0].volume_usd;",
+              "    const main = \"volume_main_usd\" in rows[0] ? rows[0].volume_main_usd : rows[0].volume_usd;",
+              "    pm.expect(Number.isFinite(main) && main >= 0, \"Unknown volume on \" + d).to.equal(true);",
+              "    return main;",
               "  });",
               "  const lag = dates[1] === new Date(Date.now()-day).toISOString().slice(0,10) ? \"\" : \" (behind yesterday)\";",
               "  const delta = Math.round(v[1] - v[0]);",

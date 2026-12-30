@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pnl-hyperliquid",
+  "displayName": "PNL Hyperliquid Traders",
+  "version": "1.0.0",
+  "description": "Ask who is long and who is short on Hyperliquid, by name, with size, entry and the time it was read. Read only, no key needed to try it.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Who is long Bitcoin on Hyperliquid right now, and who is short?",
+    "Show this week's top Hyperliquid traders that PNL can name, with their open positions",
+    "How much open interest does Hyperliquid have, and how did it change this week?"
+  ],
+  "author": {
+    "name": "PNL",
+    "url": "https://pnl.social"
+  },
+  "homepage": "https://pnl.social/agents",
+  "repository": "https://github.com/0motionguy/pnl-trader-kit",
+  "license": "MIT",
+  "keywords": [
+    "hyperliquid",
+    "crypto",
+    "perps",
+    "traders",
+    "positions",
+    "open-interest",
+    "market-data"
+  ]
+}

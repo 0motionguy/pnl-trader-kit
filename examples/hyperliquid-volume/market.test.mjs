@@ -22,6 +22,12 @@ test("uses the previous two UTC days even across unordered rows, and includes ze
   assert.equal(compare(data, now + day).throughYesterday, false);
 });
 
+test("keeps to the main exchange when volume_usd holds every exchange", () => {
+  const whole = data.days.map(row => ({ ...row, volume_usd: 9e9, volume_main_usd: row.volume_usd }));
+  assert.deepEqual(compare({ ...data, days: whole }, now), compare(data, now));
+  assert.throws(() => compare({ ...data, days: whole.map(row => ({ ...row, volume_main_usd: null })) }, now));
+});
+
 test("refuses stale, empty, incomplete, ambiguous or undated results", () => {
   for (const patch of [{ stale: true }, { stale: null }, { as_of: null }, { days: [] },
     { days: data.days.slice(1) }, { days: [...data.days, data.days[0]] },

@@ -113,7 +113,7 @@ The tools below only read data. On 23 December 2026 we called each one without a
 | `get_mindshare` | Which tokens the crowd is calling in a window (5m to 24h). |
 | `get_theses_feed` | The live feed of calls in a window. |
 | `get_pump_feed` | Fresh pump.fun launches PNL is watching: score, security, cap at the watch, peak since. |
-| `get_perps_market` | Hyperliquid's perps volume, open interest and active traders per closed UTC day, and builder codes. |
+| `get_perps_market` | Hyperliquid's perps volume (main exchange only), open interest (all exchanges) and active traders per closed UTC day, and builder codes. |
 | `get_market_platforms` | Trading terminals, launchpads and chains ranked over 1d, 7d or 30d. |
 | `get_wallet_trades` | One Solana wallet's trade history read off the chain: every buy and sell with size and clock. |
 | `get_x_mentions` | X posts PNL has read, by handle or ticker: the handle, the reading and the post URL, never the post text. |
@@ -163,6 +163,7 @@ coins on Solana, Base, BNB Chain, Ethereum and Robinhood Chain. One press at the
 | Path | What it is |
 | --- | --- |
 | `.claude-plugin/marketplace.json` | The Claude Code marketplace `pnl-trader-kit` |
+| `plugins/pnl-hyperliquid/` | A small plugin for Google Antigravity: one hosted server, `https://pnl.social/mcp`, with five tools that only read |
 | `plugins/pnl/` | The `pnl` plugin: the server (`.mcp.json`) and the `pnl-trader-data` skill, which tells the agent which tool answers which question |
 | `gemini-extension.json` | The Gemini CLI extension |
 | `server.json` | The MCP Registry entry `meme.pnl/pnl-trader-kit` |

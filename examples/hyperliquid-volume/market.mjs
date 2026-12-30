@@ -12,7 +12,8 @@ export function compare(data, now = Date.now()) {
   const days = [date(at - 2 * DAY), date(at - DAY)];
   const volumes = days.map(day => {
     const matches = data.days.filter(row => row?.day === day);
-    const value = matches[0]?.volume_usd;
+    // the main exchange's volume, under its own name once PNL's volume_usd holds every exchange of Hyperliquid
+    const row = matches[0] ?? {}, value = "volume_main_usd" in row ? row.volume_main_usd : row.volume_usd;
     if (matches.length !== 1 || !Number.isFinite(value) || value < 0)
       throw new ReadError("No comparable pair of finished days. A missing value is unknown.");
     return value;
