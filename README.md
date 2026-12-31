@@ -113,7 +113,7 @@ The tools below only read data. On 23 December 2026 we called each one without a
 | `get_mindshare` | Which tokens the crowd is calling in a window (5m to 24h). |
 | `get_theses_feed` | The live feed of calls in a window. |
 | `get_pump_feed` | Fresh pump.fun launches PNL is watching: score, security, cap at the watch, peak since. |
-| `get_perps_market` | Hyperliquid's perps volume (main exchange only), open interest (all exchanges) and active traders per closed UTC day, and builder codes. |
+| `get_perps_market` | Hyperliquid's perps volume and open interest over every exchange on it, the main exchange's volume beside them, active traders per closed UTC day, and builder codes. |
 | `get_market_platforms` | Trading terminals, launchpads and chains ranked over 1d, 7d or 30d. |
 | `get_wallet_trades` | One Solana wallet's trade history read off the chain: every buy and sell with size and clock. |
 | `get_x_mentions` | X posts PNL has read, by handle or ticker: the handle, the reading and the post URL, never the post text. |
